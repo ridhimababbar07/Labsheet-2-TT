@@ -1,0 +1,12 @@
+#include <stdio.h>
+#define MAX 10
+int a[MAX],top1=-1,top2=MAX;
+void push1(int v){if(top1<top2-1)a[++top1]=v;}
+void push2(int v){if(top1<top2-1)a[--top2]=v;}
+void pop1(){if(top1>=0) top1--;}
+void pop2(){if(top2<MAX) top2++;}
+void show(){for(int i=0;i<MAX;i++) printf("%d ",a[i]); printf("\n");}
+int main(){
+    push1(10);push1(20);push2(99);push2(88);show();
+    pop1();pop2();show();
+}

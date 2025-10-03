@@ -1,0 +1,10 @@
+#include <stdio.h>
+#define MAX 5
+int st[MAX],top=-1;
+void push(int v){ if(top==MAX-1) printf("Overflow\n"); else st[++top]=v;}
+void pop(){ if(top==-1) printf("Underflow\n"); else top--;}
+void show(){ for(int i=0;i<=top;i++) printf("%d ",st[i]); printf("\n");}
+int main(){
+    push(100); push(200); show();
+    pop(); show(); pop(); pop();
+}

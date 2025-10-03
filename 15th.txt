@@ -1,0 +1,10 @@
+#include <stdio.h>
+#include <string.h>
+#define MAX 5
+char st[MAX][50];int top=-1;
+void save(char*txt){if(top<MAX-1) strcpy(st[++top],txt);}
+void undo(){if(top==-1) printf("No undo\n"); else printf("Undo->%s\n",st[top--]);}
+int main(){
+    save("Hello"); save("Hello World"); save("Hello AI");
+    undo(); undo(); undo(); undo();
+}

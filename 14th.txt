@@ -1,0 +1,14 @@
+#include <stdio.h>
+struct Task{int id,pri;};
+struct Task st[10];int top=-1;
+void push(int id,int pri){st[++top].id=id;st[top].pri=pri;}
+void pop(){
+    if(top==-1) printf("Empty\n");
+    else{
+        int hi=0;
+        for(int i=1;i<=top;i++) if(st[i].pri>st[hi].pri) hi=i;
+        printf("Exec Task %d\n",st[hi].id);
+        for(int i=hi;i<top;i++) st[i]=st[i+1]; top--;
+    }
+}
+int main(){push(1,2);push(2,5);push(3,1);pop();pop();pop();}
